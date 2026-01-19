@@ -1,0 +1,12 @@
+{% extends 'basic_app/base_app_base.html' %}
+{% block body_block %}
+
+    <h1>Are you sure you want to delete "{{ school.name }}"?</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="submit" class="btn btn-danger" value="Confirm Delete">
+        <a class="btn btn-secondary" href="{% url 'basic_app:basic_app_detail' school.id %}">Cancel</a>
+    </form>
+
+{% endblock %}
